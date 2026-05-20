@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #F0F4F8;
+    color: #1A2B4A;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    color: #1A2B4A;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #F0F4F8; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+}
+
+@layer components {
+  /* Card — white box with shadow, used in content area */
+  .card {
+    @apply bg-content-card border border-content-border rounded-card
+           shadow-card p-5;
+  }
+
+  .card-flat {
+    @apply bg-content-card border border-content-border rounded-card p-5;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full bg-white border border-content-border rounded-lg px-3 py-2
+           text-content-text-primary placeholder:text-content-text-subtle
+           focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+           text-sm transition-colors;
+  }
+
+  /* Primary button — blue */
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white font-display font-semibold
+           px-4 py-2 rounded-lg text-sm transition-colors
+           flex items-center gap-2 shadow-sm;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply bg-white hover:bg-content-bg text-content-text-primary
+           border border-content-border
+           px-4 py-2 rounded-lg text-sm transition-colors
+           flex items-center gap-2;
+  }
+
+  /* Ghost button — for sidebar, topbar */
+  .btn-ghost {
+    @apply bg-transparent hover:bg-white/10 text-sidebar-text-muted
+           hover:text-sidebar-text
+           px-3 py-2 rounded-lg text-sm transition-colors
+           flex items-center gap-2;
+  }
+
+  /* Badges */
+  .badge { @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium; }
+  .badge-success { @apply badge bg-success-muted text-success-text; }
+  .badge-warning { @apply badge bg-warning-muted text-warning-text; }
+  .badge-danger  { @apply badge bg-danger-muted text-danger-text; }
+  .badge-blue    { @apply badge bg-primary-light text-primary; }
+  .badge-purple  { @apply badge bg-purple-muted text-purple; }
+  .badge-orange  { @apply badge bg-orange-muted text-orange; }
+  .badge-muted   { @apply badge bg-content-bg text-content-text-muted; }
+
+  /* Section title (inside content area) */
+  .section-title {
+    @apply font-display font-semibold text-lg text-content-text-primary;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-content-text-muted mt-0.5;
+  }
+
+  /* Table styles */
+  .table-wrapper {
+    @apply card p-0 overflow-hidden;
+  }
+  .table-head {
+    @apply bg-content-bg border-b border-content-border;
+  }
+  .table-th {
+    @apply px-4 py-3 text-left text-xs font-medium text-content-text-muted
+           uppercase tracking-wide;
+  }
+  .table-td {
+    @apply px-4 py-3 text-sm text-content-text-primary;
+  }
+  .table-row {
+    @apply border-t border-content-border hover:bg-content-bg/60 transition-colors;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    background: linear-gradient(90deg, #E2E8F0 0%, #F1F5F9 50%, #E2E8F0 100%);
+    background-size: 400px 100%;
+    @apply animate-shimmer rounded-md;
+  }
+
+  /* Login background — dark brand gradient */
+  .login-bg {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.25), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.18), transparent 50%),
+      linear-gradient(135deg, #0B1A38, #0F2044, #13284F);
+  }
+}
